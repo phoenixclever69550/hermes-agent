@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  name: hermes-linux
+  demands:
+    - Agent.OS -equals Linux
+
+workspace:
+  clean: all
+
+steps:
+  - checkout: self
+    clean: true
+    fetchDepth: 0
+
+  - bash: scripts/run-in-hermes-env python scripts/check
+    displayName: Run Hermes blocking checks
