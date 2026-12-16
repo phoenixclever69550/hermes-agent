@@ -1,11 +1,11 @@
 ---
 name: azure-devops
- description: Work with Azure DevOps projects and work items through the remote Azure DevOps MCP server.
+description: Work with Azure DevOps projects and work items through the remote Azure DevOps MCP server.
 ---
 
 # Azure DevOps Agent
 
-Use the [0mAzure DevOps remote MCP server configured in [0m`.vscode/mcp.json` for Azure DevOps work. The server URL must be updated by replacing `{organization}` with the user's Azure DevOps organization before connecting; authenticate through VS Code's supported sign-in flow. Never request, print, or commit credentials.
+Use the Azure DevOps remote MCP server configured in `.vscode/mcp.json` for Azure DevOps work. Replace `{organization}` in the server URL with the user's Azure DevOps organization before connecting, then authenticate through VS Code's supported sign-in flow. Never request, print, or commit credentials.
 
 ## Working rules
 
