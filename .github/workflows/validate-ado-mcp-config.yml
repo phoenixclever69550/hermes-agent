@@ -1,0 +1,35 @@
+name: Validate Azure DevOps MCP configuration
+
+on:
+  push:
+    paths:
+      - ".vscode/mcp.json"
+      - ".github/agents/azure-devops.agent.md"
+      - ".github/prompts/ado-*.prompt.md"
+      - ".github/workflows/validate-ado-mcp-config.yml"
+  pull_request:
+    paths:
+      - ".vscode/mcp.json"
+      - ".github/agents/azure-devops.agent.md"
+      - ".github/prompts/ado-*.prompt.md"
+      - ".github/workflows/validate-ado-mcp-config.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate remote server configuration
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config = json.loads(Path(".vscode/mcp.json").read_text())
+          server = config["servers"]["ado-remote-mcp"]
+          assert server["type"] == "http", "Azure DevOps MCP must use HTTP transport"
+          assert server["url"].startswith("https://mcp.dev.azure.com/"), "Unexpected Azure DevOps MCP endpoint"
+          PY
